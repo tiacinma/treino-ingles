@@ -62,7 +62,9 @@ const normal = s => String(s).toLowerCase().replace(/[‘’`´]/g, "'").replace
 
 /* ---------- Estado salvo ---------- */
 let S;
-const vazio = () => ({ v: 1, hist: {}, dias: {}, textos: {}, escrita: { i: 0, visto: {}, marcas: {} }, fala: 0, ajustes: { prova: '', silencio: false, ditado: false }, sessao: null });
+// Aceita só links de projeto do Claude e descarta o resto do endereço
+const linkProjeto = v => { const m = String(v ?? '').match(/(?:^|[\s/])claude\.ai\/project\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?![0-9a-z-])/i); return m ? 'https://claude.ai/project/' + m[1].toLowerCase() : ''; };
+const vazio = () => ({ v: 1, hist: {}, dias: {}, textos: {}, escrita: { i: 0, visto: {}, marcas: {} }, fala: 0, ajustes: { prova: '', silencio: false, ditado: false, projeto: '' }, sessao: null });
 function limpar(o) {
   const b = vazio(); o = objeto(o);
   const data = /^\d{4}-\d\d-\d\d$/, n = v => Math.max(0, Math.floor(Number(v)) || 0);
@@ -70,7 +72,7 @@ function limpar(o) {
   for (const [k, v] of Object.entries(objeto(o.dias))) if (data.test(k)) b.dias[k] = n(v);
   for (const [k, v] of Object.entries(objeto(o.textos))) if (typeof v === 'string') b.textos[k] = v;
   const w = objeto(o.escrita); b.escrita = { i: n(w.i), visto: objeto(w.visto), marcas: objeto(w.marcas) };
-  const a = objeto(o.ajustes); b.ajustes = { prova: data.test(a.prova) ? a.prova : '', silencio: a.silencio === true, ditado: a.ditado === true }; b.fala = n(o.fala);
+  const a = objeto(o.ajustes); b.ajustes = { prova: data.test(a.prova) ? a.prova : '', silencio: a.silencio === true, ditado: a.ditado === true, projeto: linkProjeto(a.projeto) }; b.fala = n(o.fala);
   const s = o.sessao;
   if (s && Array.isArray(s.fila) && s.fila.length && s.fila.every(id => POR[id] && !LIVRES.includes(POR[id].tipo)) && Array.isArray(s.res) && s.i >= 0 && s.i < s.fila.length && s.res.length >= s.i && s.atual) {
     b.sessao = { fila: s.fila, i: n(s.i), n: n(s.n), res: s.res.map(r => r ? 1 : 0), tema: typeof s.tema === 'string' ? s.tema : '', atual: s.atual };
@@ -277,7 +279,9 @@ function telaAjustes() {
     <div class="bloco"><label class="chave"><span>Modo silencioso</span><input type="checkbox" role="switch" id="silencio" ${S.ajustes.silencio ? 'checked' : ''}></label><p>Esconde som, ditado e gravação. Todos os exercícios funcionam sem eles.</p></div>
     <div class="bloco"><h2>Microfone e privacidade</h2><p>O app só pede o microfone quando você toca em um botão de gravar ou ditar. As gravações ficam neste aparelho e são apagadas ao sair do exercício, salvo se você guardar.</p><p style="margin-top:8px">O ditado, no app ou no teclado, pode usar servidores da Apple e exigir internet.</p><p style="margin-top:8px">“Corrigir no Claude” envia só o enunciado e o texto daquele exercício.</p></div>
     <div class="bloco"><h2>Voz</h2><p>${v ? `Usando ${esc(v.name)} (${/GB/i.test(v.lang) ? 'inglês britânico' : 'outro inglês: não achei voz britânica'}).` : 'Nenhuma voz em inglês encontrada neste aparelho.'}</p>${v && !S.ajustes.silencio ? '<div class="pilha"><button class="sec" data-a="testar">Testar a voz</button></div>' : ''}</div>
-    <div class="bloco"><h2>Cópia do progresso</h2><p>Guarda histórico e textos em um arquivo. A data da prova e as gravações não vão junto.</p>
+    <div class="bloco"><label for="projeto"><h2>Projeto do Claude</h2></label><p style="margin-bottom:10px">Com um link salvo, “Corrigir no Claude” abre esse projeto e deixa o texto copiado para você colar. Sem link, abre uma conversa nova com o texto pronto. O link fica só neste aparelho.</p>
+      <input type="text" id="projeto" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Cole o link do projeto" value="${esc(S.ajustes.projeto)}">${S.ajustes.projeto ? '<div class="pilha"><button class="sec" data-a="semprojeto">Apagar link</button></div>' : ''}</div>
+    <div class="bloco"><h2>Cópia do progresso</h2><p>Guarda histórico e textos em um arquivo. A data da prova, o link do projeto e as gravações não vão junto.</p>
       <div class="pilha"><button class="sec" data-a="exportar">Exportar</button><button class="sec" data-a="importar">Importar</button></div><input type="file" id="arquivo" accept=".json,application/json" hidden></div>
     <div class="bloco"><h2>Uso sem internet</h2><p id="offline">Verificando…</p></div>
     ${PROBLEMAS.length ? `<div class="bloco"><h2>Exercícios com problema</h2><p>Ficaram de fora até serem corrigidos em exercicios.json:</p>${PROBLEMAS.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
@@ -319,9 +323,12 @@ function corrigirNoClaude() {
   pararDitado();
   const t = pedidoCorrecao(x), copiou = copiarTexto(t);
   if (!navigator.onLine) return avisar(copiou ? 'Sem internet. O texto foi copiado: cole no Claude quando voltar.' : 'Sem internet. Tente de novo quando voltar.');
-  const a = document.createElement('a'); a.href = 'https://claude.ai/new?q=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener noreferrer';
+  const a = document.createElement('a'); const noProjeto = S.ajustes.projeto && copiou; // o Claude não aceita texto pronto em link de projeto
+  a.href = noProjeto ? S.ajustes.projeto : 'https://claude.ai/new?q=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener noreferrer';
   a.click();
-  if (copiou) avisar('Se o Claude abrir vazio, é só colar: o texto já foi copiado.');
+  if (noProjeto) avisar('Texto copiado. No projeto, toque no campo de mensagem e cole.');
+  else if (S.ajustes.projeto) avisar('Não consegui copiar o texto, então abri uma conversa fora do projeto.');
+  else if (copiou) avisar('Se o Claude abrir vazio, é só colar: o texto já foi copiado.');
 }
 async function exportar() {
   const { sessao, ajustes, ...resto } = S;
@@ -352,6 +359,7 @@ const ACOES = {
   corrigirNoClaude,
   ant() { mudarEscrita(-1); }, seg() { mudarEscrita(1); },
   refazer() { const id = escritos()[S.escrita.i].id; if (!confirm('Apagar este texto?')) return; delete S.textos[id]; delete S.escrita.visto[id]; delete S.escrita.marcas[id]; desenhar(); $('#rolo').scrollTop = 0; },
+  semprojeto() { S.ajustes.projeto = ''; desenhar(); avisar('Link apagado.'); },
   semprova() { S.ajustes.prova = ''; desenhar(); },
   exportar, importar() { $('#arquivo').click(); },
   async zerar() { if (!confirm('Apagar todo o progresso, os textos e as gravações deste aparelho? Isso não pode ser desfeito.')) return; try { await banco('readwrite', s => s.clear()); } catch (e) { } S = { ...vazio(), ajustes: S.ajustes }; iniciar(); desenhar(); avisar('Progresso apagado.'); }
@@ -377,6 +385,11 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'prova') { S.ajustes.prova = t.value; desenhar(); }
+  else if (t.id === 'projeto') {
+    const l = linkProjeto(t.value);
+    if (t.value.trim() && !l) return avisar('Este não parece um link de projeto do Claude. Ele começa com claude.ai/project/');
+    S.ajustes.projeto = l; desenhar(); avisar(l ? 'Projeto salvo neste aparelho.' : 'Link apagado.');
+  }
   else if (t.id === 'silencio') { S.ajustes.silencio = t.checked; if (t.checked) largarVoz(); desenhar(); }
   else if (t.id === 'arquivo') { if (t.files[0]) importar(t.files[0]); t.value = ''; }
   else if (t.dataset.marca != null) { const m = S.escrita.marcas, id = escritos()[S.escrita.i].id; if (!Array.isArray(m[id])) m[id] = []; m[id][+t.dataset.marca] = t.checked; salvar(); }
