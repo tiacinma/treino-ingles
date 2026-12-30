@@ -2,7 +2,8 @@
 // Abre sempre a cópia guardada; se houver internet, baixa a versão nova para a próxima abertura.
 // O progresso não fica aqui, então atualizar o app não o apaga.
 const CACHE = 'treino-ingles-arquivos';
-const ARQUIVOS = ['./', 'estilo.css', 'voz.js', 'app.js', 'exercicios.json', 'manifest.webmanifest', 'icones/icone-180.png', 'icones/icone-192.png', 'icones/icone-512.png'];
+const ARQUIVOS = ['./', 'estilo.css', 'voz.js', 'app.js', 'exercicios.json', 'manifest.webmanifest'];
+const ICONES = ['icone-180.png', 'icone-192.png', 'icone-512.png']; // se um faltar, o app funciona mesmo assim
 
 async function atualizar() {
   const novos = await Promise.all(ARQUIVOS.map(async a => {
@@ -13,6 +14,7 @@ async function atualizar() {
   }));
   const c = await caches.open(CACHE); // só troca se todos baixaram
   await Promise.all(novos.map(([a, r]) => c.put(a, r)));
+  await Promise.all(ICONES.map(a => c.add(a).catch(() => { })));
 }
 
 self.addEventListener('install', e => e.waitUntil(atualizar().then(() => self.skipWaiting())));

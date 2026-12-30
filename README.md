@@ -15,4 +15,4 @@ App web para praticar inglês em sessões de 2 a 3 minutos, com exercícios de g
 | `voz.js` | Gravação, ditado e Speaking |
 | `estilo.css` | Aparência |
 | `sw.js` | Uso sem internet e atualização |
-| `manifest.webmanifest`, `icones/` | Instalação e ícone |
+| `manifest.webmanifest`, `icone-*.png` | Instalação e ícone |
