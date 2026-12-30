@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Só permite carregar arquivos do próprio site: nada é enviado para fora. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Treino de Inglês</title>
+<meta name="description" content="Treino de inglês em sessões curtas, para uso no celular.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f37c8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2c94" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treino">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="app">
+  <div id="rolo" tabindex="-1">
+    <header id="topo"></header>
+    <main id="corpo"></main>
+  </div>
+  <section id="folha" aria-live="polite" hidden></section>
+  <nav id="menu" aria-label="Telas">
+    <button data-tela="praticar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7M15 17l2 2 4-5"/></svg>Praticar</button>
+    <button data-tela="escrever"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>Escrever</button>
+    <button data-tela="falar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Falar</button>
+    <button data-tela="progresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Progresso</button>
+    <button data-tela="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.5"/><circle cx="9" cy="16" r="2.5"/></svg>Ajustes</button>
+  </nav>
+  <div id="aviso" role="status" hidden></div>
+</div>
+<noscript>Este app precisa de JavaScript ativado.</noscript>
+<script src="voz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

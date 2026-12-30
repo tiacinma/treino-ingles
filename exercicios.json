@@ -1,0 +1,1504 @@
+{
+"temas": [
+{"id":"r","nome":"Quem faz a ação","errado":"Kenya bought less (Kenya é a origem)","certo":"imports from Kenya were lower"},
+{"id":"o","nome":"Overview com dimensão","errado":"the figures changed a lot","certo":"doubled / fell by a quarter"},
+{"id":"n","nome":"Números, datas e comparações","errado":"was the triple of","certo":"was three times"},
+{"id":"v","nome":"Tempo verbal","errado":"in 1990, sales rise","certo":"in 1990, sales rose"},
+{"id":"g","nome":"Verbo depois de of, to e help","errado":"interested in learn","certo":"interested in learning"},
+{"id":"a","nome":"Artigos e pontos cardeais","errado":"in UK / in the East Africa","certo":"in the UK / in East Africa"},
+{"id":"b","nome":"País como adjetivo","errado":"Italy exports rose","certo":"Italian exports rose"},
+{"id":"p","nome":"Pontuação e sujeito solto","errado":"It is cheap, it is safe.","certo":"It is cheap, and it is safe."},
+{"id":"c","nome":"Combinações naturais","errado":"make a research","certo":"do research"},
+{"id":"e","nome":"Exemplo, concessão e tese","errado":"exemplo só do mesmo assunto","certo":"exemplo que prova a tese"},
+{"id":"w","nome":"Escrita curta"},
+{"id":"s","nome":"Speaking"}
+],
+"exercicios": [
+{
+  "id": "r1",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: UK wine imports from France and Chile",
+  "certa": "The UK imported less wine from Chile than from France.",
+  "erradas": ["Chile imported less wine than France did in this period.","Chile’s wine imports were lower than those of France."],
+  "regra": "Quem importa é o Reino Unido. Chile e França são os fornecedores."
+},
+{
+  "id": "r2",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: Brazil’s exports to China and Argentina",
+  "certa": "Brazil exported more to China than to Argentina.",
+  "erradas": ["China exported more than Argentina over the period.","China’s exports were higher than those of Argentina."],
+  "regra": "O Brasil vende. China e Argentina são os destinos: exports to X."
+},
+{
+  "id": "r3",
+  "tema": "r",
+  "tipo": "completar",
+  "instrucao": "Complete a lacuna.",
+  "pergunta": "Gráfico: Spain’s imports of Italian goods. “In 2010, imports ___ Italy totalled €500 million.”",
+  "respostas": ["from"],
+  "regra": "Imports from + país de origem."
+},
+{
+  "id": "r4",
+  "tema": "r",
+  "tipo": "completar",
+  "instrucao": "Complete a lacuna.",
+  "pergunta": "Gráfico: Canadian sales to Mexico. “Canadian exports ___ Mexico doubled.”",
+  "respostas": ["to"],
+  "regra": "Exports to + país de destino."
+},
+{
+  "id": "r5",
+  "tema": "r",
+  "tipo": "corrigir",
+  "instrucao": "Gráfico: Ireland’s imports from Norway. Toque no trecho errado e escreva a correção.",
+  "trechos": ["In 2005,","Norway imported","€200 million less","than in the previous year."],
+  "errado": "Norway imported",
+  "respostas": ["imports from Norway were","Ireland’s imports from Norway were","Irish imports from Norway were","Ireland imported"],
+  "regra": "A Irlanda compra; a Noruega fornece. Use “imports from Norway” como sujeito."
+},
+{
+  "id": "r6",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: international students in Australia, by country of origin (India, Vietnam)",
+  "certa": "More students came from India than from Vietnam.",
+  "erradas": ["India received more students than Vietnam did.","India had more international students than Vietnam."],
+  "regra": "A lógica é a mesma: a Austrália recebe; Índia e Vietnã são a origem."
+},
+{
+  "id": "o1",
+  "tema": "o",
+  "tipo": "escolher",
+  "instrucao": "Qual é o melhor overview?",
+  "pergunta": "Cars: 20% → 40%. Buses: 30% → 20%.",
+  "certa": "Overall, the figure for cars doubled, while that for buses fell by a third.",
+  "erradas": ["Overall, the figures for both cars and buses fluctuated over the period.","Overall, cars rose from 20% to 40%, and buses fell from 30% to 20%."],
+  "regra": "O overview ideal dá a direção e o tamanho da mudança, sem copiar os valores do eixo."
+},
+{
+  "id": "o2",
+  "tema": "o",
+  "tipo": "completar",
+  "instrucao": "Complete com uma palavra que mostre o tamanho da queda.",
+  "pergunta": "6,000 → 3,000. “The number of visitors ___ over the period.”",
+  "respostas": ["halved"],
+  "regra": "Caiu pela metade = halved."
+},
+{
+  "id": "o3",
+  "tema": "o",
+  "tipo": "completar",
+  "instrucao": "Complete com uma palavra que mostre quantas vezes aumentou.",
+  "pergunta": "200 → 600. “Sales ___ over the period.”",
+  "respostas": ["trebled","tripled"],
+  "regra": "Triplicou = trebled ou tripled."
+},
+{
+  "id": "o4",
+  "tema": "o",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "400 → 410. “The figure ___.”",
+  "certa": "remained relatively stable",
+  "erradas": ["increased dramatically","almost doubled"],
+  "regra": "A mudança é mínima (2,5%)."
+},
+{
+  "id": "o5",
+  "tema": "o",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "5,000 → 9,700. “The figure ___.”",
+  "certa": "almost doubled",
+  "erradas": ["more than doubled","rose slightly"],
+  "regra": "O dobro seria 10,000; 9,700 fica logo abaixo."
+},
+{
+  "id": "o6",
+  "tema": "o",
+  "tipo": "completar",
+  "instrucao": "Complete a lacuna.",
+  "pergunta": "900 → 600. “The figure fell by a ___.”",
+  "respostas": ["third"],
+  "regra": "A queda foi de 300, um terço de 900."
+},
+{
+  "id": "o7",
+  "tema": "o",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual destas frases deve ir para o corpo, e não para o overview?",
+  "certa": "In 2003, the figure for coal stood at 4,215 tonnes.",
+  "erradas": ["Coal was the main source of energy throughout.","Coal and gas followed opposite trends overall."],
+  "regra": "Um valor exato do eixo é detalhe de parágrafo de corpo."
+},
+{
+  "id": "n1",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Qual formato está correto?",
+  "pergunta": "Cinco bilhões de dólares neozelandeses:",
+  "certa": "NZ$5,000 million",
+  "erradas": ["5,000 NZ$ million","NZ$5,000 millions"],
+  "regra": "O símbolo vem antes do número, e “million” fica sem -s depois de número.",
+  "ouvir": "five thousand million New Zealand dollars"
+},
+{
+  "id": "n2",
+  "tema": "n",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Sales in 2010","were","the double of","the 2000 figure."],
+  "errado": "the double of",
+  "respostas": ["double","twice"],
+  "regra": "Double + the figure, sem “the” antes e sem “of” depois."
+},
+{
+  "id": "n3",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "O pico foi um pouco antes ou depois de 1997. “The figure peaked ___ 1997.”",
+  "certa": "around",
+  "erradas": ["in nearly","in almost"],
+  "regra": "Nearly e almost combinam com quantidades (nearly 6,000). Com datas: around ou just before."
+},
+{
+  "id": "n4",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete com um pronome.",
+  "pergunta": "“Exports to Peru were half of ___ to Chile.”",
+  "respostas": ["those"],
+  "regra": "Retoma “exports”, plural: those."
+},
+{
+  "id": "n5",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete com um pronome.",
+  "pergunta": "“The figure for tea was a quarter of ___ for coffee.”",
+  "respostas": ["that"],
+  "regra": "Retoma “the figure”, singular: that."
+},
+{
+  "id": "n6",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete com uma preposição.",
+  "pergunta": "“___ the beginning of the period, the figure stood at 300.”",
+  "respostas": ["at"],
+  "regra": "At the beginning of."
+},
+{
+  "id": "n7",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual grafia está correta?",
+  "certa": "beginning",
+  "erradas": ["beggining","begining"],
+  "regra": "No meio, um “g” só e dois “n”: be-gin-ning."
+},
+{
+  "id": "n8",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“In 2004, the ___ for Australia was NZ$8,000 million.”",
+  "certa": "figure",
+  "erradas": ["rate","percentage"],
+  "regra": "Rate é taxa. Para valor absoluto, use figure ou value."
+},
+{
+  "id": "n9",
+  "tema": "n",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Germany figures","rose","steadily","until 2008."],
+  "errado": "Germany figures",
+  "respostas": ["German figures","the German figures","figures for Germany","the figures for Germany","the German figure","the figure for Germany"],
+  "regra": "Use o adjetivo (German figures) ou “figures for Germany”."
+},
+{
+  "id": "v1",
+  "tema": "v",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Sales peaked","in 2001","and then fall","to 300 units","in 2004."],
+  "errado": "and then fall",
+  "respostas": ["and then fell","and then dropped","and then declined","and then decreased","then fell","but then fell","and fell","before falling"],
+  "regra": "O gráfico tem datas passadas: tudo fica no passado. Fall → fell."
+},
+{
+  "id": "v2",
+  "tema": "v",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Imports from Spain","also fluctuate","between 1995 and 2000,","before rising","in 2001."],
+  "errado": "also fluctuate",
+  "respostas": ["also fluctuated","fluctuated"],
+  "regra": "1995–2000 já terminou: fluctuated."
+},
+{
+  "id": "v3",
+  "tema": "v",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "Gráfico sem nenhuma data. “Norway ___ the highest average salary.”",
+  "certa": "has",
+  "erradas": ["had","has had"],
+  "regra": "Comparação estática, sem eixo de tempo: use o presente."
+},
+{
+  "id": "v4",
+  "tema": "v",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Since 2015, the figure ___ (rise) steadily.”",
+  "respostas": ["has risen","has been rising"],
+  "regra": "Since + ponto no tempo pede present perfect."
+},
+{
+  "id": "v5",
+  "tema": "v",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“The price ___ (begin) to recover in 1999.”",
+  "respostas": ["began"],
+  "regra": "Passado irregular: begin → began."
+},
+{
+  "id": "v6",
+  "tema": "v",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual frase mantém o tempo verbal?",
+  "certa": "Exports rose in 1998, fell in 2000 and then recovered.",
+  "erradas": ["Exports rose in 1998, fell in 2000 and then recover.","Exports rise in 1998, fell in 2000 and then recovered."],
+  "regra": "Os três verbos precisam estar no passado."
+},
+{
+  "id": "g1",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“When it comes to ___ (protect) local culture, funding matters.”",
+  "respostas": ["protecting"],
+  "regra": "Em “when it comes to”, to é preposição: verbo com -ing."
+},
+{
+  "id": "g2",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“It is a way of preserving traditions and ___ (attract) tourists.”",
+  "respostas": ["attracting"],
+  "regra": "Os dois verbos dependem de “of”: preserving and attracting."
+},
+{
+  "id": "g3",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“The grant helped the director ___ (win) an award.”",
+  "respostas": ["win","to win"],
+  "regra": "Help + pessoa + verbo na forma base, com ou sem to."
+},
+{
+  "id": "g4",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com to ou -ing, se necessário.",
+  "pergunta": "“Governments have a duty ___ (invest) in education.”",
+  "respostas": ["to invest"],
+  "regra": "A duty to do something: aqui to marca infinitivo."
+},
+{
+  "id": "g5",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Schools are responsible for","teaching languages","and prepare","students for work."],
+  "errado": "and prepare",
+  "respostas": ["and preparing","preparing"],
+  "regra": "Responsible for teaching… and preparing: mesma forma nos dois verbos."
+},
+{
+  "id": "g6",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Investing in museums and theatres ___ crucial.”",
+  "certa": "is",
+  "erradas": ["are","were"],
+  "regra": "O sujeito é “investing”, singular."
+},
+{
+  "id": "g7",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The country is committed to ___ emissions.”",
+  "certa": "reducing",
+  "erradas": ["reduce","reduced"],
+  "regra": "Committed to: to é preposição, então -ing."
+},
+{
+  "id": "g8",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Subsidies can help","small studios","competed","with large companies."],
+  "errado": "competed",
+  "respostas": ["compete","to compete"],
+  "regra": "Help + objeto + forma base."
+},
+{
+  "id": "a1",
+  "tema": "a",
+  "tipo": "completar",
+  "instrucao": "Complete com um artigo.",
+  "pergunta": "“___ US is not the only country with a strong film industry.”",
+  "respostas": ["the"],
+  "regra": "The US, the UK, the Netherlands levam artigo."
+},
+{
+  "id": "a2",
+  "tema": "a",
+  "tipo": "completar",
+  "instrucao": "Complete com um artigo.",
+  "pergunta": "“___ Brazilian government launched the programme in 2019.”",
+  "respostas": ["the"],
+  "regra": "Um governo específico: the Brazilian government."
+},
+{
+  "id": "a3",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“People from the ___ of the country have different customs.”",
+  "certa": "north",
+  "erradas": ["northern","northerner"],
+  "regra": "Depois de “the” e antes de “of”, você precisa do substantivo: north."
+},
+{
+  "id": "a4",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The ___ states have a warmer climate.”",
+  "certa": "northern",
+  "erradas": ["north of","northerner"],
+  "regra": "Antes de um substantivo, use o adjetivo: northern states."
+},
+{
+  "id": "a5",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“These chemicals are harmful to ___.”",
+  "certa": "the environment",
+  "erradas": ["environment","an environment"],
+  "regra": "O meio ambiente em geral: the environment."
+},
+{
+  "id": "a6",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“___ culture should be universal.”",
+  "certa": "Access to",
+  "erradas": ["The access to","An access to"],
+  "regra": "Access em sentido geral não leva artigo."
+},
+{
+  "id": "a7",
+  "tema": "a",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Many students","from United Kingdom","choose","to study abroad."],
+  "errado": "from United Kingdom",
+  "respostas": ["from the United Kingdom","from the UK","the United Kingdom","the UK"],
+  "regra": "The United Kingdom sempre leva artigo."
+},
+{
+  "id": "a8",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "Filmes americanos em geral: “___ popular all over the world.”",
+  "certa": "American movies are",
+  "erradas": ["The American movies are","An American movies are"],
+  "regra": "Plural genérico não leva artigo."
+},
+{
+  "id": "p1",
+  "tema": "p",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual pontuação está correta?",
+  "certa": "The policy benefits not only locals but also tourists.",
+  "erradas": ["The policy benefits not only locals. But also tourists.","The policy benefits not only locals; but also tourists."],
+  "regra": "“But also tourists” não é uma frase completa. Não separe com ponto."
+},
+{
+  "id": "p2",
+  "tema": "p",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual pontuação está correta?",
+  "certa": "Culture needs support. Whether through grants or tax cuts, governments must act.",
+  "erradas": ["Culture needs support, Whether through grants or tax cuts, governments must act.","Culture needs support, whether through grants or tax cuts, governments must act."],
+  "regra": "São duas frases completas: ponto antes de Whether."
+},
+{
+  "id": "p3",
+  "tema": "p",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“By investing in cinemas, ___.”",
+  "certa": "governments can bring culture to small towns",
+  "erradas": ["citizens would have more access to culture","more films would be seen in small towns"],
+  "regra": "Quem investe precisa ser o sujeito da frase seguinte: governments."
+},
+{
+  "id": "p4",
+  "tema": "p",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“To improve public transport, ___.”",
+  "certa": "city councils should buy more buses",
+  "erradas": ["more buses would be necessary","passengers would be happier"],
+  "regra": "Quem melhora o transporte? City councils."
+},
+{
+  "id": "p5",
+  "tema": "p",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual destas é uma frase completa?",
+  "certa": "Funding is limited, which is a serious problem.",
+  "erradas": ["Which is a serious problem for small studios.","Because funding for small studios is limited."],
+  "regra": "As outras duas são fragmentos: dependem de outra oração."
+},
+{
+  "id": "p6",
+  "tema": "p",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual frase liga bem as duas ideias?",
+  "certa": "Cinema creates jobs, and it also promotes tourism.",
+  "erradas": ["Cinema creates jobs, it also promotes tourism.","Cinema creates jobs it also promotes tourism."],
+  "regra": "Vírgula sozinha não une duas orações completas. Use and, ponto ou ponto e vírgula."
+},
+{
+  "id": "c1",
+  "tema": "c",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo da expressão, no passado.",
+  "pergunta": "“The government ___ a significant role in the campaign last year.”",
+  "respostas": ["played"],
+  "regra": "Play a role in something."
+},
+{
+  "id": "c2",
+  "tema": "c",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“National films can strengthen identity and ___.”",
+  "certa": "unity",
+  "erradas": ["union","unify"],
+  "regra": "Unity é coesão. Union é associação ou sindicato."
+},
+{
+  "id": "c3",
+  "tema": "c",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“This policy could serve as a ___ for other countries.”",
+  "certa": "model",
+  "erradas": ["role model","mould model"],
+  "regra": "Role model é para pessoas. Para políticas: model ou example."
+},
+{
+  "id": "c4",
+  "tema": "c",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Festivals are","a manner of","promoting","local culture."],
+  "errado": "a manner of",
+  "respostas": ["a way of","a means of","ways of"],
+  "regra": "A way of + -ing soa natural; a manner of, não."
+},
+{
+  "id": "c5",
+  "tema": "c",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“I ___ this view.”",
+  "certa": "strongly agree with",
+  "erradas": ["strongly agree to","am strongly agree with"],
+  "regra": "Agree with uma opinião. Agree é verbo: não leva am."
+},
+{
+  "id": "c6",
+  "tema": "c",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Some people ___ that governments should fund the arts.”",
+  "certa": "argue",
+  "erradas": ["defend","discuss"],
+  "regra": "“Defender que” = argue that."
+},
+{
+  "id": "e1",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Public broadcasters can help national stories reach foreign audiences.",
+  "certa": "Denmark’s public broadcaster, DR, produced “Borgen”, which was later shown by the BBC.",
+  "erradas": ["The South Korean series “Squid Game”, made for Netflix, attracted viewers in many countries.","In Denmark, many people enjoy watching television at home with their families."],
+  "regra": "O exemplo precisa mostrar emissora pública + alcance no exterior."
+},
+{
+  "id": "e2",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual opção traz uma concessão de verdade?",
+  "pergunta": "Você defende mais investimento público em cinema.",
+  "certa": "Admittedly, some films succeed without public money. However, these are exceptions.",
+  "erradas": ["Moreover, public money helps many films succeed. Therefore, it is important.","With proper planning, public money can help films succeed in many countries."],
+  "regra": "A concessão reconhece o outro lado e depois o rebate."
+},
+{
+  "id": "e3",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual exemplo é mais específico?",
+  "certa": "In 2003, London introduced a congestion charge to reduce traffic in the centre.",
+  "erradas": ["A recent study shows that many large cities have managed to reduce their traffic.","Many countries in Europe have already introduced measures against heavy traffic."],
+  "regra": "Tem lugar, ano, medida e objetivo."
+},
+{
+  "id": "e4",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual é a melhor frase de tese?",
+  "pergunta": "Tema: Cars should be banned from city centres.",
+  "certa": "I largely agree, as fewer cars would mean cleaner air and safer streets.",
+  "erradas": ["I agree with this position and this essay will discuss this.","There are many different opinions about this very important topic."],
+  "regra": "Uma boa tese dá a posição e os motivos."
+},
+{
+  "id": "e5",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual é a melhor conclusão?",
+  "pergunta": "Tese: museus devem ser gratuitos (acesso e educação).",
+  "certa": "In conclusion, free museums widen access to culture and support education.",
+  "erradas": ["In conclusion, museums should be free, as they also create thousands of jobs.","In conclusion, museums are interesting places and people should visit them."],
+  "regra": "A conclusão retoma os pontos do texto. “Jobs” seria um argumento novo."
+},
+{
+  "id": "w1",
+  "tema": "w",
+  "tipo": "escrever",
+  "pergunta": "Escreva um overview em 2 frases.",
+  "tabela": [["Portugal’s imports from","2000","2010"],["France","€2,000m","€6,000m"],["Morocco","€3,000m","€1,500m"]],
+  "checklist": ["Portugal aparece como quem importa","Dei o tamanho da mudança em palavras","Não citei valores do eixo","Verbos no passado"],
+  "modelo": "Overall, Portugal’s imports from France trebled over the period, while those from Morocco halved. As a result, France replaced Morocco as the larger supplier."
+},
+{
+  "id": "w2",
+  "tema": "w",
+  "tipo": "escrever",
+  "pergunta": "Compare os dois fornecedores em 2010 em uma frase, usando “those”.",
+  "tabela": [["Portugal’s imports from","2000","2010"],["France","€2,000m","€6,000m"],["Morocco","€3,000m","€1,500m"]],
+  "checklist": ["Disse o ano","Usei “those from”","A proporção está certa (um quarto)","Moeda antes do número, se citei valores"],
+  "modelo": "In 2010, Portugal’s imports from Morocco were only a quarter of those from France."
+},
+{
+  "id": "w3",
+  "tema": "w",
+  "tipo": "escrever",
+  "pergunta": "Tese: Public museums should be free. Escreva uma concessão e uma refutação (2 a 3 frases).",
+  "checklist": ["Reconheci um argumento real do outro lado","Rebati com However ou equivalente","Verbo certo depois de of, to e help","Artigos conferidos"],
+  "modelo": "Admittedly, free entry reduces the income that museums need for maintenance. However, this loss can be offset by donations, shops and paid exhibitions. Charging every visitor, by contrast, would exclude the families who benefit most."
+},
+{
+  "id": "w4",
+  "tema": "w",
+  "tipo": "escrever",
+  "pergunta": "Tese: Governments should promote national culture abroad. Escreva um exemplo e explique em uma frase o que ele prova.",
+  "checklist": ["O exemplo tem nome, lugar ou ano","Tenho certeza de que ele é verdadeiro","Ele prova exatamente a tese","A última frase explica a ligação"],
+  "modelo": "The British Council, for instance, was founded in 1934 and now runs English courses and arts events in many countries. This shows how publicly funded bodies can give a national culture greater visibility overseas."
+},
+{
+  "id": "g9",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“When it comes to ___ (reduce) traffic, buses are more effective than new roads.”",
+  "respostas": ["reducing"],
+  "regra": "Em “when it comes to”, to é preposição: verbo com -ing."
+},
+{
+  "id": "g10",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Recycling is a way of saving energy and ___ (cut) waste.”",
+  "respostas": ["cutting"],
+  "regra": "Os dois verbos dependem de “of”: saving and cutting."
+},
+{
+  "id": "g11",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Many cities are looking forward to ___ new cycle lanes.”",
+  "certa": "opening",
+  "erradas": ["open","opened"],
+  "regra": "Em “look forward to”, to é preposição: verbo com -ing."
+},
+{
+  "id": "g12",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Online courses are a way","of learning new skills","and gain","practical experience."],
+  "errado": "and gain",
+  "respostas": ["and gaining","gaining","and of gaining"],
+  "regra": "A way of learning… and gaining: mesma forma nos dois verbos."
+},
+{
+  "id": "g13",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Some residents object to ___ (pay) higher taxes.”",
+  "respostas": ["paying"],
+  "regra": "Em “object to”, to é preposição: verbo com -ing."
+},
+{
+  "id": "g14",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Instead of ___ (build) more prisons, governments could fund education.”",
+  "respostas": ["building"],
+  "regra": "Depois da preposição of, o verbo vai com -ing."
+},
+{
+  "id": "g15",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Some older workers are not used to ___ digital tools.”",
+  "certa": "using",
+  "erradas": ["use","used"],
+  "regra": "Be used to (estar acostumado a) + -ing."
+},
+{
+  "id": "g16",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Many young people","are interested in","to volunteer","in their communities."],
+  "errado": "to volunteer",
+  "respostas": ["volunteering","in volunteering","doing voluntary work","doing volunteer work"],
+  "regra": "Interested in + -ing."
+},
+{
+  "id": "g17",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“The city is praised for restoring old buildings and ___ (protect) its parks.”",
+  "respostas": ["protecting"],
+  "regra": "Os dois verbos dependem de “for”: restoring and protecting."
+},
+{
+  "id": "g18",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Regular exercise contributes to ___ stress.”",
+  "certa": "reducing",
+  "erradas": ["reduce","be reducing"],
+  "regra": "Em “contribute to”, to é preposição: verbo com -ing."
+},
+{
+  "id": "g19",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Regular exercise helps people ___ (sleep) better.”",
+  "respostas": ["sleep","to sleep"],
+  "regra": "Help + pessoa + verbo na forma base, com ou sem to."
+},
+{
+  "id": "g20",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Scholarships have helped","many students","finished","their degrees."],
+  "errado": "finished",
+  "respostas": ["finish","to finish","complete","to complete"],
+  "regra": "Mesmo com “have helped”, o segundo verbo fica na forma base."
+},
+{
+  "id": "g21",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The new railway helped the region ___ more tourists.”",
+  "certa": "attract",
+  "erradas": ["attracting","attracted"],
+  "regra": "Só help vai para o passado; attract fica na forma base."
+},
+{
+  "id": "g22",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Good street lighting can help residents ___ (feel) safe at night.”",
+  "respostas": ["feel","to feel"],
+  "regra": "Help + pessoa + verbo na forma base, com ou sem to."
+},
+{
+  "id": "g23",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Flexible hours help","parents","balancing","work and family life."],
+  "errado": "balancing",
+  "respostas": ["balance","to balance"],
+  "regra": "Help + objeto não aceita -ing: use a forma base."
+},
+{
+  "id": "g24",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The vaccine helped ___ the spread of the disease.”",
+  "certa": "contain",
+  "erradas": ["containing","contained"],
+  "regra": "Help também pode vir direto antes do verbo, na forma base."
+},
+{
+  "id": "g25",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“School gardens help children ___ (understand) where food comes from.”",
+  "respostas": ["understand","to understand"],
+  "regra": "Help + pessoa + verbo na forma base, com ou sem to."
+},
+{
+  "id": "g26",
+  "tema": "g",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual frase está correta?",
+  "certa": "The app helps drivers find parking spaces.",
+  "erradas": ["The app helps drivers finding parking spaces.","The app helps drivers to finding parking spaces."],
+  "regra": "Help + objeto + forma base: helps drivers find."
+},
+{
+  "id": "g27",
+  "tema": "g",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["In many cities,","cycle lanes have helped","commuters","saved time."],
+  "errado": "saved time.",
+  "respostas": ["save time","to save time","save","to save"],
+  "regra": "Help + objeto + forma base: helped commuters save."
+},
+{
+  "id": "g28",
+  "tema": "g",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“The campaign helped the charity ___ (raise) money for a new hospital.”",
+  "respostas": ["raise","to raise"],
+  "regra": "Só help vai para o passado; raise fica na forma base."
+},
+{
+  "id": "a9",
+  "tema": "a",
+  "tipo": "completar",
+  "instrucao": "Complete com um artigo.",
+  "pergunta": "“___ UK introduced a tax on sugary drinks in 2018.”",
+  "respostas": ["the"],
+  "regra": "The UK sempre leva artigo."
+},
+{
+  "id": "a10",
+  "tema": "a",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Life expectancy","in Netherlands","is higher than","the global average."],
+  "errado": "in Netherlands",
+  "respostas": ["in the Netherlands","the Netherlands"],
+  "regra": "The Netherlands leva artigo, como the US e the UK."
+},
+{
+  "id": "a11",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“___ plans to build more social housing.”",
+  "certa": "The Canadian government",
+  "erradas": ["Canadian government","A Canadian government"],
+  "regra": "O governo de um país é específico: the + adjetivo + government."
+},
+{
+  "id": "a12",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Many rural families lack ___ clean water.”",
+  "certa": "access to",
+  "erradas": ["the access to","an access to"],
+  "regra": "Access em sentido geral não leva artigo."
+},
+{
+  "id": "a13",
+  "tema": "a",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Many households","in remote regions","still lack","the access to electricity."],
+  "errado": "the access to electricity.",
+  "respostas": ["access to electricity","access to"],
+  "regra": "Access em sentido geral não leva artigo."
+},
+{
+  "id": "a14",
+  "tema": "a",
+  "tipo": "completar",
+  "instrucao": "Complete com um artigo.",
+  "pergunta": "“The company has offices in Mexico and in ___ US.”",
+  "respostas": ["the"],
+  "regra": "The US sempre leva artigo."
+},
+{
+  "id": "a15",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“___ has improved in most countries.”",
+  "certa": "Access to education",
+  "erradas": ["The access to education","An access to education"],
+  "regra": "Access to + substantivo, sem artigo, em sentido geral."
+},
+{
+  "id": "a16",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual frase está correta?",
+  "certa": "France and the United States signed the agreement.",
+  "erradas": ["The France and the United States signed the agreement.","France and United States signed the agreement."],
+  "regra": "Nomes no plural levam the (the United States); France, não."
+},
+{
+  "id": "a17",
+  "tema": "a",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Australian government","has invested","heavily","in renewable energy."],
+  "errado": "Australian government",
+  "respostas": ["The Australian government","Australia’s government","The government of Australia","Australia"],
+  "regra": "O governo de um país é específico: the Australian government."
+},
+{
+  "id": "a18",
+  "tema": "a",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“Tourism is very important to ___.”",
+  "certa": "the Philippines",
+  "erradas": ["Philippines","a Philippines"],
+  "regra": "Países com nome no plural levam the."
+},
+{
+  "id": "r7",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: Japan’s imports of coal from Australia and Indonesia",
+  "certa": "Japan imported more coal from Australia than from Indonesia.",
+  "erradas": ["Australia imported more coal than Indonesia did in this period.","Australia’s coal imports were higher than those of Indonesia."],
+  "regra": "Quem importa é o Japão. Austrália e Indonésia são os fornecedores."
+},
+{
+  "id": "r8",
+  "tema": "r",
+  "tipo": "completar",
+  "instrucao": "Complete a lacuna.",
+  "pergunta": "Gráfico: Italy’s imports of coffee. “Imports ___ Vietnam fell in 2012.”",
+  "respostas": ["from"],
+  "regra": "O Vietnã fornece: imports from + país de origem."
+},
+{
+  "id": "r9",
+  "tema": "r",
+  "tipo": "completar",
+  "instrucao": "Complete a lacuna.",
+  "pergunta": "Gráfico: Swiss watch sales abroad. “Swiss exports ___ Japan rose sharply.”",
+  "respostas": ["to"],
+  "regra": "O Japão compra: exports to + país de destino."
+},
+{
+  "id": "r10",
+  "tema": "r",
+  "tipo": "corrigir",
+  "instrucao": "Gráfico: Germany’s imports of gas from Norway and Algeria. Toque no trecho errado e escreva a correção.",
+  "trechos": ["In 2010,","Algeria’s imports","were lower than","imports from Norway."],
+  "errado": "Algeria’s imports",
+  "respostas": ["imports from Algeria","the imports from Algeria","German imports from Algeria","Germany’s imports from Algeria","gas imports from Algeria","imports of gas from Algeria","those from Algeria"],
+  "regra": "A Argélia fornece o gás; quem importa é a Alemanha."
+},
+{
+  "id": "r11",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: visitors to Greece, by country of origin (Germany, Poland)",
+  "certa": "Greece received more visitors from Germany than from Poland.",
+  "erradas": ["Germany received more visitors than Poland did.","Germany had more foreign visitors than Poland."],
+  "regra": "A Grécia recebe; Alemanha e Polônia são a origem."
+},
+{
+  "id": "r12",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: India’s tea exports to Russia and Iran",
+  "certa": "Exports to Russia were higher than those to Iran.",
+  "erradas": ["Russia exported more tea than Iran did.","Russian exports were higher than those of Iran."],
+  "regra": "Quem exporta é a Índia. Rússia e Irã são os destinos."
+},
+{
+  "id": "r13",
+  "tema": "r",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo certo, no passado.",
+  "pergunta": "Gráfico: Mexico’s car exports, by destination. “In 2015, Mexico ___ more cars to the US than to Canada.”",
+  "respostas": ["exported","sold","shipped","sent"],
+  "regra": "O México vende: exported to + destino."
+},
+{
+  "id": "r14",
+  "tema": "r",
+  "tipo": "corrigir",
+  "instrucao": "Gráfico: Sweden’s imports of fruit from Spain and Kenya. Toque no trecho errado e escreva a correção.",
+  "trechos": ["Over the period,","Sweden","exported","more fruit from Spain","than from Kenya."],
+  "errado": "exported",
+  "respostas": ["imported","bought","purchased"],
+  "regra": "“From Spain” mostra a origem: a Suécia compra, então imported."
+},
+{
+  "id": "r15",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "Qual frase descreve o gráfico corretamente?",
+  "pergunta": "Gráfico: money spent by British tourists in Spain and France",
+  "certa": "British tourists spent more in Spain than in France.",
+  "erradas": ["Spain spent more on tourism than France did.","Spanish tourists spent more than French tourists."],
+  "regra": "Quem gasta são os turistas britânicos; os países são os destinos."
+},
+{
+  "id": "r16",
+  "tema": "r",
+  "tipo": "escolher",
+  "instrucao": "O que aconteceu?",
+  "pergunta": "Gráfico: Chile’s fish exports, by destination. A linha do Peru cai pela metade.",
+  "certa": "Peru bought less fish from Chile.",
+  "erradas": ["Chile bought less fish from Peru.","Peru sold less fish to Chile."],
+  "regra": "O Chile vende e o Peru compra: exports to Peru halved."
+},
+{
+  "id": "n10",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete com um pronome.",
+  "pergunta": "“The figure for rail travel was twice ___ for air travel.”",
+  "respostas": ["that"],
+  "regra": "Retoma “the figure”, singular: that."
+},
+{
+  "id": "n11",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete com um pronome.",
+  "pergunta": "“Sales of laptops were three times as high as ___ of tablets.”",
+  "respostas": ["those"],
+  "regra": "Retoma “sales”, plural: those."
+},
+{
+  "id": "n12",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "2000: 12%. 2010: 24%. “The 2010 figure was ___ the 2000 figure.”",
+  "certa": "double",
+  "erradas": ["the double of","double of"],
+  "regra": "Double vem direto antes do substantivo, sem “the” e sem “of”."
+},
+{
+  "id": "n13",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "Carros: 800. Bicicletas: 200. “Car sales were ___ bicycle sales.”",
+  "certa": "four times as high as",
+  "erradas": ["four times as high than","as four times high as"],
+  "regra": "A estrutura é número + times + as high as."
+},
+{
+  "id": "n14",
+  "tema": "n",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Energy use in homes","was three times","as high than","that in offices."],
+  "errado": "as high than",
+  "respostas": ["as high as","higher than"],
+  "regra": "As… pede as: as high as."
+},
+{
+  "id": "n15",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete a lacuna.",
+  "pergunta": "2005: 300. 2015: 900. “The 2015 figure was three ___ as high as the 2005 figure.”",
+  "respostas": ["times"],
+  "regra": "Three times as high as = o triplo."
+},
+{
+  "id": "n16",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The unemployment rate in Spain was higher than ___ in Germany.”",
+  "certa": "that",
+  "erradas": ["those","this"],
+  "regra": "Retoma “the rate”, singular: that."
+},
+{
+  "id": "n17",
+  "tema": "n",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The prices of houses rose faster than ___ of flats.”",
+  "certa": "those",
+  "erradas": ["that","these"],
+  "regra": "Retoma “the prices”, plural: those."
+},
+{
+  "id": "n18",
+  "tema": "n",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Spending on health","was double","of that","on transport."],
+  "errado": "of that",
+  "respostas": ["that","spending","the spending","the amount spent"],
+  "regra": "Double não leva “of” em comparações: double that."
+},
+{
+  "id": "n19",
+  "tema": "n",
+  "tipo": "completar",
+  "instrucao": "Complete com a proporção.",
+  "pergunta": "Chá: 100. Café: 50. “Coffee consumption was ___ that of tea.”",
+  "respostas": ["half","50% of"],
+  "regra": "Half vem direto antes de that, sem “the”."
+},
+{
+  "id": "v7",
+  "tema": "v",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Between 1990 and 2000, the number of farms ___ (fall) by 20%.”",
+  "respostas": ["fell"],
+  "regra": "Período encerrado pede passado: fall → fell."
+},
+{
+  "id": "v8",
+  "tema": "v",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["The figure rose in 1985,","reached a peak in 1990","and then drops","to 40% in 1995."],
+  "errado": "and then drops",
+  "respostas": ["and then dropped","then dropped","and dropped","and then fell","and fell","and then declined","and then decreased"],
+  "regra": "Rose, reached, dropped: todos no passado."
+},
+{
+  "id": "v9",
+  "tema": "v",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“In 1970, coal ___ the main source of energy.”",
+  "certa": "was",
+  "erradas": ["is","has been"],
+  "regra": "1970 é uma data passada: was."
+},
+{
+  "id": "v10",
+  "tema": "v",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Rail travel ___ (grow) steadily from 1980 to 1995.”",
+  "respostas": ["grew"],
+  "regra": "Período encerrado pede passado: grow → grew."
+},
+{
+  "id": "v11",
+  "tema": "v",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual frase mantém o tempo verbal?",
+  "certa": "Sales stood at 200 in 2001 and reached 400 in 2005.",
+  "erradas": ["Sales stood at 200 in 2001 and reach 400 in 2005.","Sales stand at 200 in 2001 and reached 400 in 2005."],
+  "regra": "As duas datas são passadas: stood e reached."
+},
+{
+  "id": "v12",
+  "tema": "v",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["In 2008,","cinema visits overtake","theatre visits","for the first time."],
+  "errado": "cinema visits overtake",
+  "respostas": ["cinema visits overtook","overtook","visits to the cinema overtook","cinema visits surpassed","cinema visits exceeded"],
+  "regra": "2008 é uma data passada: overtake → overtook."
+},
+{
+  "id": "v13",
+  "tema": "v",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“In 2010, the figure ___ (be) at its lowest level since 1980.”",
+  "respostas": ["was"],
+  "regra": "2010 é uma data passada: was."
+},
+{
+  "id": "v14",
+  "tema": "v",
+  "tipo": "completar",
+  "instrucao": "Complete com o verbo na forma certa.",
+  "pergunta": "“Email ___ (become) more popular than letters in 1999.”",
+  "respostas": ["became"],
+  "regra": "Passado irregular: become → became."
+},
+{
+  "id": "v15",
+  "tema": "v",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The rate levelled off in 1998 and ___ at 5% until 2003.”",
+  "certa": "remained",
+  "erradas": ["remains","has remained"],
+  "regra": "Levelled off e remained: os dois no passado."
+},
+{
+  "id": "v16",
+  "tema": "v",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["While car use","increased until 1999,","bus use","declines","over the same period."],
+  "errado": "declines",
+  "respostas": ["declined","fell","decreased","dropped","went down"],
+  "regra": "Mesmo período, mesmo tempo verbal: declined."
+},
+{
+  "id": "b1",
+  "tema": "b",
+  "tipo": "completar",
+  "instrucao": "Complete com o adjetivo do país.",
+  "pergunta": "“___ (Australia) figures were higher than those for Canada.”",
+  "respostas": ["Australian"],
+  "regra": "Antes de um substantivo, use o adjetivo: Australian figures."
+},
+{
+  "id": "b2",
+  "tema": "b",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The series was shown on ___ television.”",
+  "certa": "Brazilian",
+  "erradas": ["Brazil","the Brazil"],
+  "regra": "Antes de um substantivo, use o adjetivo: on Brazilian television."
+},
+{
+  "id": "b3",
+  "tema": "b",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["Spain exports","of olive oil","doubled","between 1990 and 2005."],
+  "errado": "Spain exports",
+  "respostas": ["Spanish exports","Spain’s exports","The Spanish exports","Exports from Spain"],
+  "regra": "Antes de um substantivo, use o adjetivo: Spanish exports."
+},
+{
+  "id": "b4",
+  "tema": "b",
+  "tipo": "completar",
+  "instrucao": "Complete com o adjetivo do país.",
+  "pergunta": "“The ___ (the Netherlands) population grew slowly.”",
+  "respostas": ["Dutch"],
+  "regra": "The Netherlands → Dutch."
+},
+{
+  "id": "b5",
+  "tema": "b",
+  "tipo": "completar",
+  "instrucao": "Complete com o adjetivo do país.",
+  "pergunta": "“___ (France) students spent less time online.”",
+  "respostas": ["French"],
+  "regra": "France → French, sempre com maiúscula."
+},
+{
+  "id": "b6",
+  "tema": "b",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“___ workers had the shortest working week.”",
+  "certa": "Danish",
+  "erradas": ["Denmark","Dane"],
+  "regra": "Denmark é o país, Dane é a pessoa e Danish é o adjetivo."
+},
+{
+  "id": "b7",
+  "tema": "b",
+  "tipo": "corrigir",
+  "instrucao": "Toque no trecho errado e escreva a correção dele.",
+  "trechos": ["The report compares","Japan schools","with those","in Finland."],
+  "errado": "Japan schools",
+  "respostas": ["Japanese schools","schools in Japan","the schools in Japan","Japan’s schools"],
+  "regra": "Antes de um substantivo, use o adjetivo: Japanese schools."
+},
+{
+  "id": "b8",
+  "tema": "b",
+  "tipo": "escolher",
+  "instrucao": "Escolha a opção correta.",
+  "pergunta": "“The programme was popular with ___ audiences.”",
+  "certa": "Swedish",
+  "erradas": ["Sweden","Swede"],
+  "regra": "Sweden é o país, Swede é a pessoa e Swedish é o adjetivo."
+},
+{
+  "id": "b9",
+  "tema": "b",
+  "tipo": "completar",
+  "instrucao": "Complete com o adjetivo do país.",
+  "pergunta": "“The ___ (Switzerland) railway network is very reliable.”",
+  "respostas": ["Swiss"],
+  "regra": "Switzerland → Swiss."
+},
+{
+  "id": "b10",
+  "tema": "b",
+  "tipo": "escolher",
+  "instrucao": "Escolha uma.",
+  "pergunta": "Qual frase está correta?",
+  "certa": "Portuguese exports rose in 2005.",
+  "erradas": ["Portugal exports rose in 2005.","Portugueses exports rose in 2005."],
+  "regra": "O adjetivo vem antes do substantivo e nunca ganha -s."
+},
+{
+  "id": "e6",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: A small charge can change shoppers’ habits.",
+  "certa": "After England introduced a 5p charge for plastic bags in 2015, their use fell sharply.",
+  "erradas": ["Plastic bags can take hundreds of years to break down and often harm animals at sea.","In England, most large supermarkets sell several types of plastic and paper bags."],
+  "regra": "O exemplo precisa mostrar cobrança + mudança de hábito."
+},
+{
+  "id": "e7",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Investing in cycling can reduce car use.",
+  "certa": "Copenhagen built a wide network of cycle lanes, and many residents now cycle to work.",
+  "erradas": ["London introduced a charge for drivers in 2003, and traffic in the centre fell.","Copenhagen is known for its harbour and attracts large numbers of tourists every year."],
+  "regra": "O de Londres reduz carros, mas por cobrança, não por ciclismo."
+},
+{
+  "id": "e8",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: International cooperation can solve environmental problems.",
+  "certa": "Under the 1987 Montreal Protocol, many countries phased out chemicals that harm the ozone layer.",
+  "erradas": ["Heavy smog in London in 1952 caused thousands of deaths and led to new laws in Britain.","Many families in Europe now recycle their glass, paper and plastic at home every week."],
+  "regra": "O exemplo precisa mostrar vários países agindo juntos + resultado."
+},
+{
+  "id": "e9",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Hosting a major event can bring lasting benefits to residents.",
+  "certa": "After the 2012 Olympics, the athletes’ village in London was turned into homes.",
+  "erradas": ["The 2012 Olympics in London were watched by millions of people worldwide.","The 2012 Olympics in London cost the country billions of pounds to organise."],
+  "regra": "Moradias depois do evento são um benefício duradouro para moradores."
+},
+{
+  "id": "e10",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Free entry encourages people to visit museums.",
+  "certa": "Visits to England’s national museums rose after entry charges were scrapped in 2001.",
+  "erradas": ["The Louvre in Paris charges for entry and still attracts millions of visitors a year.","The British Museum in London has a collection of several million historical objects."],
+  "regra": "O exemplo precisa ligar entrada gratuita a mais visitas."
+},
+{
+  "id": "e11",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Vaccination can eliminate a disease.",
+  "certa": "Smallpox was declared eradicated in 1980 after a global vaccination campaign.",
+  "erradas": ["Penicillin, which was discovered in 1928, has saved millions of lives worldwide.","Many countries advise older people to have a flu vaccine every single year."],
+  "regra": "O exemplo precisa ter vacina + doença eliminada; a gripe continua."
+},
+{
+  "id": "e12",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Technology can give people without bank accounts access to financial services.",
+  "certa": "In Kenya, M-Pesa lets people without a bank account send money by phone.",
+  "erradas": ["In many rich countries, customers use their phones to pay for shopping.","In Kenya, many people use mobile phones to stay in touch with relatives."],
+  "regra": "Só o primeiro mostra tecnologia + pessoas sem conta em banco."
+},
+{
+  "id": "e13",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Protecting natural habitats can help endangered animals recover.",
+  "certa": "China created panda reserves, and the number of wild pandas has since increased.",
+  "erradas": ["Zoos in several countries keep pandas, which attract large numbers of visitors.","Pandas live in the mountains of China and feed almost entirely on bamboo."],
+  "regra": "O exemplo precisa mostrar habitat protegido + recuperação da espécie."
+},
+{
+  "id": "e14",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Taxes can encourage companies to make healthier products.",
+  "certa": "After the UK announced a tax on sugary drinks, many producers cut the sugar in them.",
+  "erradas": ["The UK government advises people to eat at least five portions of fruit and vegetables a day.","Many parents in the UK worry about the amount of sugar that their children consume."],
+  "regra": "O exemplo precisa mostrar imposto + mudança feita pelas empresas."
+},
+{
+  "id": "e15",
+  "tema": "e",
+  "tipo": "escolher",
+  "instrucao": "Qual exemplo prova a tese?",
+  "pergunta": "Tese: Education can help to revive a language in decline.",
+  "certa": "In New Zealand, Māori-language preschools opened in the 1980s and gave the language new speakers.",
+  "erradas": ["In New Zealand, many towns, rivers and mountains have names that come from Māori.","In New Zealand, most people use English every day, both at home and at work."],
+  "regra": "O exemplo precisa ligar ensino a novos falantes."
+},
+{
+  "id": "s1",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 1: responda e dê um motivo.",
+  "pergunta": "What do you usually do to relax after a busy day?"
+},
+{
+  "id": "s2",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 1: responda e dê um motivo.",
+  "pergunta": "Do you prefer reading on paper or on a screen? Why?"
+},
+{
+  "id": "s3",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 1: responda e dê um motivo.",
+  "pergunta": "What kind of weather do you enjoy most?"
+},
+{
+  "id": "s4",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 1: responda e dê um motivo.",
+  "pergunta": "How do you usually travel around your town or city?"
+},
+{
+  "id": "s5",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 1: responda e dê um motivo.",
+  "pergunta": "Is there a skill you would like to learn? Why?"
+},
+{
+  "id": "s6",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 1: responda e dê um motivo.",
+  "pergunta": "How important is music in your daily life?"
+},
+{
+  "id": "s7",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 3: dê sua opinião, um motivo e um exemplo.",
+  "pergunta": "Why do some people prefer to live in big cities?"
+},
+{
+  "id": "s8",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 3: dê sua opinião, um motivo e um exemplo.",
+  "pergunta": "Should museums be free for everyone?"
+},
+{
+  "id": "s9",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 3: dê sua opinião, um motivo e um exemplo.",
+  "pergunta": "How has technology changed the way people communicate?"
+},
+{
+  "id": "s10",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 3: dê sua opinião, um motivo e um exemplo.",
+  "pergunta": "What can governments do to reduce traffic in city centres?"
+},
+{
+  "id": "s11",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 3: dê sua opinião, um motivo e um exemplo.",
+  "pergunta": "Is it better to learn from books or from experience?"
+},
+{
+  "id": "s12",
+  "tema": "s",
+  "tipo": "falar",
+  "instrucao": "Part 3: dê sua opinião, um motivo e um exemplo.",
+  "pergunta": "Why is it important to protect local traditions?"
+}
+]
+}
