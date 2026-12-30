@@ -5,6 +5,7 @@ App web para praticar inglês em sessões de 2 a 3 minutos, com exercícios de g
 - Funciona no celular, instalado pela Tela de Início, e abre sem internet depois da primeira vez.
 - Progresso, textos e gravações ficam só no aparelho. Não há servidor, conta nem estatísticas de uso.
 - O ditado pode usar servidores da Apple e exigir internet.
+- "Corrigir no Claude" abre o claude.ai com o enunciado e o texto daquele exercício, só quando a pessoa toca no botão.
 
 ## Arquivos
 

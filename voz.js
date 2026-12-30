@@ -166,11 +166,13 @@ const botaoGuardar = () => `<button class="sec" data-a="guardar" ${G.guardada ? 
 const falas = () => EX.filter(x => x.tipo === 'falar');
 let contadas = new Set();
 function contarFala() { const k = hoje() + falas()[S.fala].id; if (G.seg >= 10 && !contadas.has(k)) { contadas.add(k); S.dias[hoje()] = (S.dias[hoje()] || 0) + 1; } }
+let falaTexto = false; // responder com texto, para corrigir no Claude
 function telaFalar() {
   const l = falas(), e = G.estado;
   if (!l.length) return por('<h1>Falar</h1>', '<p>Não há perguntas de Speaking.</p>');
   if (S.fala >= l.length) S.fala = 0;
   const x = l[S.fala], s = Math.floor(G.seg || 0);
+  if (falaTexto) return telaFalarTexto(x, l.length);
   por(`<div class="meta"><span>Speaking</span><span>${S.fala + 1} de ${l.length}</span></div>
     ${x.instrucao ? `<p class="instrucao">${en(x.instrucao)}</p>` : ''}<p class="pergunta" lang="en">${esc(x.pergunta)}</p>`,
     `<p class="tempo" role="timer" aria-live="off" id="tempo">${relogio(e === 'pronto' ? s : 0)}</p>
@@ -181,9 +183,19 @@ function telaFalar() {
       : e === 'gravando' ? '<button class="pri vermelho" data-a="parar">Parar</button>'
       : e === 'pronto' ? `<div class="dupla"><button class="sec" data-a="gravarFala">Gravar de novo</button>${botaoGuardar()}</div>${G.guardada ? '' : '<p class="dica centro">Se você não guardar, ela é apagada ao sair desta pergunta.</p>'}`
       : `<button class="pri" data-a="gravarFala" ${e === 'pedindo' ? 'disabled' : ''}>Gravar resposta</button>`}
-      ${e === 'gravando' || e === 'pedindo' ? '' : `${VOZ ? '<button class="sec" data-a="ouvir">Ouvir a pergunta</button>' : ''}<div class="dupla"><button class="sec" data-a="falaAnt">Anterior</button><button class="sec" data-a="falaSeg">Seguinte</button></div>`}</div>
+      ${e === 'gravando' || e === 'pedindo' ? '' : `${VOZ ? '<button class="sec" data-a="ouvir">Ouvir a pergunta</button>' : ''}<button class="sec" data-a="falarTexto">Responder com texto e corrigir</button><div class="dupla"><button class="sec" data-a="falaAnt">Anterior</button><button class="sec" data-a="falaSeg">Seguinte</button></div>`}</div>
     <div class="bloco" id="guardadas"></div>`);
   if (e !== 'gravando' && e !== 'pedindo') listarGuardadas();
+}
+function telaFalarTexto(x, total) {
+  por(`<div class="meta"><span>Speaking com texto</span><span>${S.fala + 1} de ${total}</span></div>
+    ${x.instrucao ? `<p class="instrucao">${en(x.instrucao)}</p>` : ''}<p class="pergunta" lang="en">${esc(x.pergunta)}</p>`,
+    `<textarea id="texto" lang="en" autocorrect="off" spellcheck="false" aria-label="Sua resposta" placeholder="Dite ou escreva em inglês">${esc(S.textos[x.id])}</textarea>
+    <p class="dica" style="margin-top:10px">Confira o que o ditado entendeu antes de corrigir. Para continuar a resposta, dite de novo.</p>
+    <div class="pilha">${botaoDitar()}${notaDitado()}
+      <button class="pri" data-a="corrigirNoClaude">Corrigir no Claude</button><p class="dica centro">Envia a pergunta e o seu texto para o Claude. Exige internet.</p>
+      <div class="dupla"><button class="sec" data-a="falaAnt">Anterior</button><button class="sec" data-a="falaSeg">Seguinte</button></div>
+      <button class="sec" data-a="falarGravar">Voltar para a gravação</button></div>`);
 }
 function mudarFala(d) { largarVoz(); const n = falas().length; S.fala = (S.fala + d + n) % n; desenhar(); document.querySelector('#rolo').scrollTop = 0; }
 
@@ -199,6 +211,8 @@ const ACOES_VOZ = {
   gravarFala() { gravar(MAX_FALA); },
   minha() { tocarMinha(); },
   comparar() { tocarMinha(() => falar(textoOuvir())); },
+  falarTexto() { largarVoz(); falaTexto = true; desenhar(); document.querySelector('#rolo').scrollTop = 0; },
+  falarGravar() { largarVoz(); falaTexto = false; desenhar(); document.querySelector('#rolo').scrollTop = 0; },
   falaAnt() { mudarFala(-1); }, falaSeg() { mudarFala(1); },
   async apagarGravacao(b) { if (!confirm('Apagar esta gravação?')) return; try { await banco('readwrite', s => s.delete(+b.dataset.id)); } catch (e) { avisar('Não consegui apagar.'); } listarGuardadas(); }
 };

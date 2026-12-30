@@ -252,7 +252,7 @@ function telaEscrever() {
     ${visto ? `<div class="bloco" style="margin-top:22px"><h2>Confira o seu texto</h2>${x.checklist.map((t, i) => `<label class="item"><input type="checkbox" data-marca="${i}" ${m[i] ? 'checked' : ''}><span>${en(t)}</span></label>`).join('')}
       <div class="modelo"><h2>Um modelo possível</h2><p lang="en">${esc(x.modelo)}</p>${botoesOuvir().replace('"dupla"', '"dupla" style="margin-top:14px"')}</div></div>` : ''}
     <div class="pilha">${botaoDitar()}${notaDitado()}${visto ? '' : '<button class="pri" data-a="ver">Ver checklist e modelo</button>'}
-      <button class="${visto ? 'pri' : 'sec'}" data-a="copiar">Copiar para corrigir no Claude</button>
+      <button class="${visto ? 'pri' : 'sec'}" data-a="corrigirNoClaude">Corrigir no Claude</button><p class="dica centro">Envia o enunciado e o seu texto para o Claude. Exige internet.</p>
       ${l.length > 1 ? '<div class="dupla"><button class="sec" data-a="ant">Anterior</button><button class="sec" data-a="seg">Seguinte</button></div>' : ''}
       ${visto ? '<button class="sec" data-a="refazer">Apagar e escrever de novo</button>' : ''}</div>`);
 }
@@ -275,7 +275,7 @@ function telaAjustes() {
     `${convite()}<div class="bloco"><label for="prova"><h2>Data da prova</h2></label><p style="margin-bottom:10px">Até lá, nenhum exercício fica mais de ${LIMITE_PROVA} dias sem voltar. A data fica só neste aparelho.</p>
       <input type="date" id="prova" value="${esc(p)}">${p ? `<p>${falta > 1 ? `Faltam ${falta} dias.` : falta === 1 ? 'A prova é amanhã.' : falta === 0 ? 'A prova é hoje.' : 'Esta data já passou, então o limite está desligado.'}</p><div class="pilha"><button class="sec" data-a="semprova">Apagar data</button></div>` : ''}</div>
     <div class="bloco"><label class="chave"><span>Modo silencioso</span><input type="checkbox" role="switch" id="silencio" ${S.ajustes.silencio ? 'checked' : ''}></label><p>Esconde som, ditado e gravação. Todos os exercícios funcionam sem eles.</p></div>
-    <div class="bloco"><h2>Microfone e privacidade</h2><p>O app só pede o microfone quando você toca em um botão de gravar ou ditar. As gravações ficam neste aparelho e são apagadas ao sair do exercício, salvo se você guardar.</p><p style="margin-top:8px">O ditado, no app ou no teclado, pode usar servidores da Apple e exigir internet.</p></div>
+    <div class="bloco"><h2>Microfone e privacidade</h2><p>O app só pede o microfone quando você toca em um botão de gravar ou ditar. As gravações ficam neste aparelho e são apagadas ao sair do exercício, salvo se você guardar.</p><p style="margin-top:8px">O ditado, no app ou no teclado, pode usar servidores da Apple e exigir internet.</p><p style="margin-top:8px">“Corrigir no Claude” envia só o enunciado e o texto daquele exercício.</p></div>
     <div class="bloco"><h2>Voz</h2><p>${v ? `Usando ${esc(v.name)} (${/GB/i.test(v.lang) ? 'inglês britânico' : 'outro inglês: não achei voz britânica'}).` : 'Nenhuma voz em inglês encontrada neste aparelho.'}</p>${v && !S.ajustes.silencio ? '<div class="pilha"><button class="sec" data-a="testar">Testar a voz</button></div>' : ''}</div>
     <div class="bloco"><h2>Cópia do progresso</h2><p>Guarda histórico e textos em um arquivo. A data da prova e as gravações não vão junto.</p>
       <div class="pilha"><button class="sec" data-a="exportar">Exportar</button><button class="sec" data-a="importar">Importar</button></div><input type="file" id="arquivo" accept=".json,application/json" hidden></div>
@@ -302,16 +302,26 @@ function conferir() {
   } else ok = ok || x.respostas.some(r => normal(partes({ ...x, respostas: [r] }).join('')) === normal(c.v));
   responder(ok);
 }
-async function copiar(b) {
-  const x = escritos()[S.escrita.i], t = `Corrija meu exercício de escrita em inglês (IELTS Academic). Aponte os erros, explique a regra em uma frase e mostre a versão corrigida.\n\nEnunciado: ${x.pergunta}${x.tabela ? '\nDados: ' + x.tabela.map(r => r.join(' | ')).join('; ') : ''}\n\nMinha resposta: ${S.textos[x.id] || ''}`;
+function copiarTexto(t) { // síncrono, para funcionar no mesmo toque que abre o Claude
+  const a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.append(a);
+  a.select(); a.setSelectionRange(0, t.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { }
+  a.remove(); return ok;
+}
+const itemTexto = () => tela === 'falar' ? falas()[S.fala] : escritos()[S.escrita.i]; // exercício ao qual o campo de texto pertence
+function pedidoCorrecao(x) {
+  if (x.tipo === 'falar') return `Corrija minha resposta de Speaking (IELTS Academic). Ela foi falada e transcrita, então ignore pontuação e possíveis falhas do ditado, e não avalie pronúncia. Responda em português, de forma curta: 1) os erros, cada um com a regra em uma frase; 2) uma versão mais natural, no meu nível; 3) se respondi à pergunta com motivo e exemplo; 4) uma coisa para eu treinar. Use grafia britânica.\n\nPergunta: ${x.pergunta}\n\nMinha resposta: ${S.textos[x.id].trim()}`;
+  return `Corrija meu exercício de escrita em inglês (IELTS Academic). Responda em português, de forma curta: 1) os erros, cada um com a regra em uma frase; 2) a versão corrigida; 3) uma coisa para eu treinar. Use grafia britânica.\n\nEnunciado: ${x.pergunta}${x.tabela ? '\nDados: ' + x.tabela.map(r => r.join(' | ')).join('; ') : ''}\n\nMinha resposta: ${S.textos[x.id].trim()}`;
+}
+function corrigirNoClaude() {
+  const x = itemTexto();
   if (!(S.textos[x.id] || '').trim()) { $('#texto').focus(); return avisar('Escreva sua resposta primeiro.'); }
-  try { await navigator.clipboard.writeText(t); }
-  catch (e) {
-    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
-    const ok = document.execCommand('copy'); a.remove();
-    if (!ok) return avisar('Não consegui copiar. Selecione o texto e copie.');
-  }
-  avisar('Copiado. Agora cole na conversa com o Claude.');
+  pararDitado();
+  const t = pedidoCorrecao(x), copiou = copiarTexto(t);
+  if (!navigator.onLine) return avisar(copiou ? 'Sem internet. O texto foi copiado: cole no Claude quando voltar.' : 'Sem internet. Tente de novo quando voltar.');
+  const a = document.createElement('a'); a.href = 'https://claude.ai/new?q=' + encodeURIComponent(t); a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.click();
+  if (copiou) avisar('Se o Claude abrir vazio, é só colar: o texto já foi copiado.');
 }
 async function exportar() {
   const { sessao, ajustes, ...resto } = S;
@@ -339,7 +349,7 @@ const ACOES = {
   lento() { falar(textoOuvir(), true); },
   testar() { falar('The figure doubled over the period.'); },
   ver() { const x = escritos()[S.escrita.i]; if (!(S.textos[x.id] || '').trim()) { $('#texto').focus(); return avisar('Escreva sua resposta primeiro.'); } S.escrita.visto[x.id] = true; S.dias[hoje()] = (S.dias[hoje()] || 0) + 1; desenhar(); },
-  copiar,
+  corrigirNoClaude,
   ant() { mudarEscrita(-1); }, seg() { mudarEscrita(1); },
   refazer() { const id = escritos()[S.escrita.i].id; if (!confirm('Apagar este texto?')) return; delete S.textos[id]; delete S.escrita.visto[id]; delete S.escrita.marcas[id]; desenhar(); $('#rolo').scrollTop = 0; },
   semprova() { S.ajustes.prova = ''; desenhar(); },
@@ -360,7 +370,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'resp') S.sessao.atual.v = t.value;
-  else if (t.id === 'texto') S.textos[escritos()[S.escrita.i].id] = t.value;
+  else if (t.id === 'texto') S.textos[itemTexto().id] = t.value;
   else return;
   salvar();
 });
